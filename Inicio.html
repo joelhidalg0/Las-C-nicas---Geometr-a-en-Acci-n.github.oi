@@ -1,0 +1,756 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Cónicas - Geometría en Acción</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Menú de navegación */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 0 20px;
+            }
+
+            nav li {
+                margin: 5px;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: #667eea;
+                padding: 12px 25px;
+                border-radius: 25px;
+                font-weight: bold;
+                font-size: 1.1em;
+                transition: all 0.3s ease;
+                display: block;
+            }
+
+                nav a:hover {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    transform: translateY(-3px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #555;
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease;
+        }
+
+            .section h2 {
+                color: #764ba2;
+                font-size: 2.5em;
+                margin-bottom: 25px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .section h3 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+                color: #667eea;
+            }
+
+            .section p, .section li {
+                font-size: 1.2em;
+                line-height: 1.8;
+                margin-bottom: 15px;
+            }
+
+        .icon {
+            font-size: 2em;
+            animation: rotate 3s linear infinite;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+            .card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .card p {
+            font-size: 1.1em;
+        }
+
+        .header-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin: 25px auto;
+            display: block;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .example-box {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+            .example-box:hover {
+                background: #667eea;
+                color: white;
+                transform: scale(1.05);
+            }
+
+            .example-box h3 {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+
+            .example-box p {
+                font-size: 1.1em;
+            }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #333;
+            padding: 25px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin: 25px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(253, 160, 133, 0.4);
+        }
+
+            .cta-button:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(253, 160, 133, 0.6);
+            }
+
+        .video-container {
+            text-align: center;
+            margin: 35px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .video-frame {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 40px;
+            margin-top: 50px;
+            font-size: 1.2em;
+        }
+
+        /* Sección Acerca de */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+            .about-box h3 {
+                color: white;
+                margin-bottom: 15px;
+                font-size: 1.6em;
+            }
+
+            .about-box p {
+                font-size: 1.1em;
+                line-height: 1.6;
+            }
+
+        .team-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .team-member {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        ul {
+            text-align: left;
+            margin-left: 25px;
+        }
+
+            ul li {
+                margin-bottom: 12px;
+            }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .section h2 {
+                font-size: 2em;
+            }
+
+            .section p, .section li {
+                font-size: 1.1em;
+            }
+
+            .video-frame {
+                height: 250px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Menú de Navegación -->
+        <nav>
+            <ul>
+                <li><a href="#inicio">🏠 Inicio</a></li>
+                <li><a href="#que-son">📐 ¿Qué son?</a></li>
+                <li><a href="#vida-real">🌍 Vida Real</a></li>
+                <li><a href="#aprende">🎮 Aprende</a></li>
+                <li><a href="#juego">🎯 Juego</a></li>
+                <li><a href="#acerca-de">ℹ️ Acerca de</a></li>
+            </ul>
+        </nav>
+
+        <!-- Sección Inicio -->
+        <header id="inicio">
+            <h1>🎯 Las Cónicas - Geometría en Acción</h1>
+            <p class="subtitle">Bienvenidos a este espacio donde aprenderemos matemáticas de forma sencilla</p>
+        </header>
+
+        <div class="section">
+            <h2><span class="icon">🔍</span>¿Sabías qué?</h2>
+            <div class="highlight">
+                <p style="font-size: 1.2em;">¿Sabías que las llantas del carro, las antenas parabólicas y hasta los relojes tienen algo en común? <strong>Todas están relacionadas con las cónicas</strong>, unas figuras matemáticas sorprendentes que están por todas partes en nuestra vida diaria.</p>
+            </div>
+        </div>
+
+        <div class="section" id="que-son">
+            <h2><span class="icon floating">📐</span>¿Qué son las Cónicas?</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Las cónicas son figuras geométricas que surgen cuando un plano corta un cono en diferentes ángulos. Dependiendo de cómo se haga el corte, obtenemos <strong>circunferencias, parábolas, elipses e hipérbolas</strong>.</p>
+
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon">⭕</div>
+                    <h3>Circunferencia</h3>
+                    <p>Corte paralelo a la base</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌙</div>
+                    <h3>Parábola</h3>
+                    <p>Corte paralelo a la generatriz</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥚</div>
+                    <h3>Elipse</h3>
+                    <p>Corte oblicuo al eje</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">♾️</div>
+                    <h3>Hipérbola</h3>
+                    <p>Corte paralelo al eje</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <p style="font-size: 1.2em;"><strong>💡 ¿Por qué son importantes?</strong> Estas formas no solo son conceptos matemáticos, sino que aparecen en la naturaleza, la ingeniería y la tecnología. Comprenderlas nos ayuda a entender cómo funciona el mundo que nos rodea.</p>
+            </div>
+        </div>
+
+        <div class="section" id="vida-real">
+            <h2><span class="icon">🌍</span>Cónicas en la Vida Real</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">¡Mira a tu alrededor! Las cónicas están por todas partes, aunque no siempre las notamos. Desde el espacio hasta nuestro día a día, estas figuras matemáticas tienen un papel clave en la naturaleza, la tecnología y la arquitectura.</p>
+
+            <div class="examples">
+                <div class="example-box">
+                    <h3>🪐 Órbitas Planetarias</h3>
+                    <p>Los planetas no se mueven en círculos exactos, sino en <strong>órbitas elípticas</strong>. Esto permite a los astrónomos calcular sus movimientos y comprender mejor el universo.</p>
+                </div>
+
+                <div class="example-box">
+                    <h3>📡 Antenas Parabólicas</h3>
+                    <p>Las antenas usan la forma de una <strong>parábola</strong>. Las señales se concentran en un punto, mejorando la comunicación.</p>
+                </div>
+
+                <div class="example-box">
+                    <h3>🚴 Ruedas de Bicicleta</h3>
+                    <p>La rueda de la bicicleta es una <strong>circunferencia</strong> perfecta. Esto ayuda que la bicicleta ruede sobre el suelo con agarre y seguridad.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3 style="margin-bottom: 15px;">🎓 Importancia en Ciencia y Tecnología</h3>
+                <p>Comprender la geometría y las ecuaciones de las cónicas es muy importante en diferentes áreas:</p>
+                <ul style="margin-top: 15px; margin-left: 20px;">
+                    <li><strong>🔭 Astronomía:</strong> Las elipses muestran cómo los planetas se mueven alrededor del sol</li>
+                    <li><strong>⚛️ Física:</strong> Las parábolas explican la trayectoria de los objetos que caen o se lanzan</li>
+                    <li><strong>📻 Telecomunicaciones:</strong> Las hipérbolas son útiles para estudiar ondas y señales como el sonido y la luz</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="aprende">
+            <h2><span class="icon">🎮</span>¡Aprende Jugando!</h2>
+            <div class="video-container">
+                <h3 style="color: #667eea; margin-bottom: 20px;">📺 Video Educativo</h3>
+                <iframe class="video-frame" src="https://www.youtube.com/embed/P6HQPWfLj-4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <h3 style="color: #764ba2; margin-bottom: 20px; font-size: 2em;">🎯 ¡Pon a prueba tus conocimientos!</h3>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">Participa en este divertido juego de preguntas, reta a tus compañeros y gana puntos mientras repasas conceptos clave.</p>
+                <p style="font-size: 1.1em; color: #667eea; margin-bottom: 30px;"><strong>🔍 ¡Recuerda leer bien cada pregunta y pensar rápido!</strong></p>
+                <a href="https://es.educaplay.com/recursos-educativos/27384958-las_conicas.html" target="_blank" class="cta-button">🎲 ¡Jugar Ahora!</a>
+            </div>
+        </div>
+
+        <div class="section" id="juego">
+            <h2><span class="icon">🎮</span>Mini Juego: Identifica la Cónica</h2>
+            <div id="gameContainer">
+                <div id="gameInfo">
+                    <p style="font-size: 1.3em; text-align: center; margin-bottom: 20px;">¡Identifica qué cónica describe cada situación!</p>
+                    <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px;">
+                        <div style="text-align: center;">
+                            <p style="font-size: 1.2em;">Puntuación: <strong id="score" style="color: #667eea; font-size: 1.6em;">0</strong></p>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="font-size: 1.2em;">Pregunta: <strong id="questionNum" style="color: #764ba2; font-size: 1.6em;">1</strong>/10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="questionCard" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); padding: 30px; border-radius: 15px; margin-bottom: 30px; min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                    <p id="question" style="font-size: 1.4em; text-align: center; color: #333; font-weight: bold;"></p>
+                </div>
+
+                <div id="options" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px;"></div>
+
+                <div id="feedback" style="text-align: center; font-size: 1.3em; font-weight: bold; min-height: 40px; margin-bottom: 20px;"></div>
+
+                <div id="gameOver" style="display: none; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px;">
+                    <h3 style="font-size: 2.2em; margin-bottom: 20px;">🎉 ¡Juego Terminado!</h3>
+                    <p id="finalScore" style="font-size: 1.6em; margin-bottom: 30px;"></p>
+                    <button onclick="restartGame()" style="background: white; color: #667eea; padding: 15px 40px; border: none; border-radius: 50px; font-size: 1.3em; font-weight: bold; cursor: pointer; transition: transform 0.3s;">🔄 Jugar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Acerca de -->
+        <div class="section" id="acerca-de">
+            <h2><span class="icon">ℹ️</span>Acerca de este Proyecto</h2>
+
+            <div class="about-grid">
+                <div class="about-box">
+                    <h3>🎓 Escuela de Posgrado</h3>
+                    <p><strong>Asignatura:</strong><br>Medios y Recursos para el Aprendizaje</p>
+                    <p style="margin-top: 15px;"><strong>Tema:</strong><br>Estudio de caso sobre el uso de recursos didácticos y tecnológicos en el nivel inicial</p>
+                </div>
+
+                <div class="about-box">
+                    <h3>👥 Participantes y Matrículas</h3>
+                    <div class="team-list">
+                        <div class="team-member">
+                            <span>Ángel González</span>
+                            <span>100094967</span>
+                        </div>
+                        <div class="team-member">
+                            <span>Cris Desireth</span>
+                            <span>100095840</span>
+                        </div>
+                        <div class="team-member">
+                            <span>Mabelyn Liriano</span>
+                            <span>100094838</span>
+                        </div>
+                        <div class="team-member">
+                            <span>Oliver Lora</span>
+                            <span>100095835</span>
+                        </div>
+                        <div class="team-member">
+                            <span>Víctor M. Martínez</span>
+                            <span>100038557</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-box">
+                    <h3>👨‍🏫 Facilitador</h3>
+                    <p style="font-size: 1.3em; margin-top: 20px;"><strong>Juan Carlos Castillo Cruz</strong></p>
+                </div>
+            </div>
+
+            <div class="highlight" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px;">📚 Introducción</h3>
+                <p style="font-size: 1.2em;">La etapa inicial es esencial para el desarrollo integral de los niños, ya que se fortalecen las capacidades motoras, sociales, emocionales y cognitivas. El aprendizaje y la motivación del alumnado se ven directamente influenciados por los recursos didácticos y tecnológicos utilizados en el aula.</p>
+                <p style="font-size: 1.2em; margin-top: 15px;">Este proyecto interactivo sobre las cónicas demuestra cómo la tecnología puede hacer el aprendizaje más atractivo, visual e interactivo, facilitando la comprensión de conceptos matemáticos complejos de una manera divertida y accesible.</p>
+            </div>
+        </div>
+
+        <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;"><span class="icon">✨</span>¡Prepárate para el Aprendizaje!</h2>
+            <p style="font-size: 1.3em; text-align: center;">Prepárate para descubrir cómo un simple cono puede transformarse en una circunferencia, parábola, elipse o hipérbola. Interactúa con gráficos dinámicos, mira videos explicativos y completa divertidas actividades.</p>
+        </div>
+
+        <script>
+            const questions = [
+                {
+                    question: "🪐 La órbita de un planeta alrededor del Sol",
+                    answer: "Elipse",
+                    emoji: "🥚"
+                },
+                {
+                    question: "🎯 Una rueda de bicicleta",
+                    answer: "Circunferencia",
+                    emoji: "⭕"
+                },
+                {
+                    question: "📡 La forma de una antena satelital",
+                    answer: "Parábola",
+                    emoji: "🌙"
+                },
+                {
+                    question: "⚽ Un balón de fútbol visto desde arriba",
+                    answer: "Circunferencia",
+                    emoji: "⭕"
+                },
+                {
+                    question: "💧 La trayectoria de una pelota lanzada al aire",
+                    answer: "Parábola",
+                    emoji: "🌙"
+                },
+                {
+                    question: "🔦 El reflejo de luz en una linterna",
+                    answer: "Parábola",
+                    emoji: "🌙"
+                },
+                {
+                    question: "🌍 La órbita de un cometa alrededor del Sol",
+                    answer: "Elipse",
+                    emoji: "🥚"
+                },
+                {
+                    question: "⏰ La forma de la esfera de un reloj",
+                    answer: "Circunferencia",
+                    emoji: "⭕"
+                },
+                {
+                    question: "📻 Las ondas de radio que se propagan",
+                    answer: "Hipérbola",
+                    emoji: "♾️"
+                },
+                {
+                    question: "🎪 Un aro de circo",
+                    answer: "Circunferencia",
+                    emoji: "⭕"
+                }
+            ];
+
+            let currentQuestion = 0;
+            let score = 0;
+            const options = ["Circunferencia", "Parábola", "Elipse", "Hipérbola"];
+            const emojis = ["⭕", "🌙", "🥚", "♾️"];
+
+            function loadQuestion() {
+                if (currentQuestion >= questions.length) {
+                    endGame();
+                    return;
+                }
+
+                document.getElementById('question').textContent = questions[currentQuestion].question;
+                document.getElementById('questionNum').textContent = currentQuestion + 1;
+                document.getElementById('feedback').textContent = '';
+
+                const optionsContainer = document.getElementById('options');
+                optionsContainer.innerHTML = '';
+
+                options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.textContent = emojis[index] + ' ' + option;
+                    btn.style.cssText = 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border: none; border-radius: 15px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2);';
+                    btn.onclick = () => checkAnswer(option, btn);
+                    btn.onmouseover = () => {
+                        btn.style.transform = 'translateY(-5px)';
+                        btn.style.boxShadow = '0 10px 25px rgba(102, 126, 234, 0.4)';
+                    };
+                    btn.onmouseout = () => {
+                        btn.style.transform = 'translateY(0)';
+                        btn.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+                    };
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            function checkAnswer(selected, btn) {
+                const correct = questions[currentQuestion].answer;
+                const buttons = document.getElementById('options').getElementsByTagName('button');
+
+                for (let button of buttons) {
+                    button.disabled = true;
+                    button.style.cursor = 'not-allowed';
+                }
+
+                if (selected === correct) {
+                    score++;
+                    document.getElementById('score').textContent = score;
+                    btn.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+                    document.getElementById('feedback').innerHTML = '✅ ¡Correcto! ' + questions[currentQuestion].emoji;
+                    document.getElementById('feedback').style.color = '#38ef7d';
+                } else {
+                    btn.style.background = 'linear-gradient(135deg, #eb3349 0%, #f45c43 100%)';
+                    document.getElementById('feedback').innerHTML = '❌ Incorrecto. La respuesta correcta es: ' + questions[currentQuestion].emoji + ' ' + correct;
+                    document.getElementById('feedback').style.color = '#f45c43';
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    loadQuestion();
+                }, 2000);
+            }
+
+            function endGame() {
+                document.getElementById('questionCard').style.display = 'none';
+                document.getElementById('options').style.display = 'none';
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('gameInfo').style.display = 'none';
+                document.getElementById('gameOver').style.display = 'block';
+
+                const percentage = (score / questions.length) * 100;
+                let message = '';
+
+                if (percentage === 100) {
+                    message = '¡Perfecto! 🌟 Eres un experto en cónicas!';
+                } else if (percentage >= 70) {
+                    message = '¡Muy bien! 👏 Dominas las cónicas!';
+                } else if (percentage >= 50) {
+                    message = '¡Buen trabajo! 👍 Sigue practicando!';
+                } else {
+                    message = '¡Sigue aprendiendo! 📚 Puedes mejorar!';
+                }
+
+                document.getElementById('finalScore').innerHTML = `Tu puntuación: ${score}/${questions.length}<br>${message}`;
+            }
+
+            function restartGame() {
+                currentQuestion = 0;
+                score = 0;
+                document.getElementById('score').textContent = '0';
+                document.getElementById('questionCard').style.display = 'flex';
+                document.getElementById('options').style.display = 'grid';
+                document.getElementById('feedback').style.display = 'block';
+                document.getElementById('gameInfo').style.display = 'block';
+                document.getElementById('gameOver').style.display = 'none';
+                loadQuestion();
+            }
+
+            window.onload = loadQuestion;
+        </script>
+
+        <footer>
+            <p style="font-size: 1.2em;">✨ Creado con pasión por la geometría ✨</p>
+            <p>🎯 ¡Sigue explorando el fascinante mundo de las matemáticas! 🎯</p>
+        </footer>
+    </div>
+</body>
+</html>
